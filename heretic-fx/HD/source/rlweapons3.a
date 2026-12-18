@@ -1020,6 +1020,18 @@ _RLFG5800
 ;	>>>   TARGET ACQUIRED?   <<<
 ;
 _RLFG7000
+	move	r0,#<TomeCount		; Heretic Tome: double the damage multiplier
+	ldw	(r0)
+	dec	r0
+	bmi	_RLFG7010
+	nop
+	from	r4
+	to	r0
+	hib
+	swap
+	with	r4
+	add	r0
+_RLFG7010
 	from	rTObj				; Target Acquired?
 ;	to	r0
 	sub	#4

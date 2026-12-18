@@ -1003,6 +1003,22 @@ _RLP42200
 ;
 ;	>>>   RADIATION SUIT   <<<
 ;
+;
+;	>>>   HERETIC TOME OF POWER   <<<
+;
+_RLP42900
+	move	r0,#<TomeCount		; Tome Counter
+	ldw	(r0)
+	dec	r0
+	bmi	_RLP42990			; Not active
+	inc	r0
+	sub	r2
+	bpl	_RLP42950			; Timer Not Expired
+	nop
+	sub	r0
+_RLP42950
+	sbk					; Save Updated Counter
+_RLP42990
 _RLP43000
 	move	r0,(<RadCount)			; Radiation Counter
 	dec	r0
@@ -1242,6 +1258,10 @@ _IInvRing
 	ibt	r4,#2
 	bra	_IInvAdd
 	nop
+_IInvTome
+	ibt	r4,#4
+	bra	_IInvAdd
+	nop
 _IInvTorch
 	ibt	r4,#3
 _IInvAdd
@@ -1347,7 +1367,16 @@ _RLIU010
 	dec	r0
 	bmi	_RLIUTorch
 	nop
-	iwt	r15,#<_RLIU990			; Tome/Time Bomb: later
+	dec	r0
+	bmi	_RLIUTome
+	nop
+	iwt	r15,#<_RLIU990			; Time Bomb: later
+	nop
+_RLIUTome
+	move	r1,#<TomeCount		; Heretic Tome: #VBlanks
+	move	r0,#2400
+	stw	(r1)
+	bra	_RLIU800
 	nop
 _RLIUShadow
 	move	r0,#3600			; #VBlanks

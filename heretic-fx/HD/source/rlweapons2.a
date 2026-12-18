@@ -150,6 +150,14 @@ _RLSetWeaponState
 ;
 _RLDoWeaponState
 	move	r1,(<(FPSCount+RLGSUSNESXVarsO)) ; Subtract FPS Counter
+	move	r0,#<TomeCount		; Heretic Tome: twice as fast
+	ldw	(r0)
+	dec	r0
+	bmi	_RLDWS1000
+	nop
+	with	r1
+	add	r1
+_RLDWS1000
 	move	r0,(<WeaponStateCount)		; Time to switch states?
 ;	with	r0
 	sub	r1
@@ -207,10 +215,23 @@ _RLDWS3000
 	add	r1
 	bpl	_RLDWS3400			; Underflow?
 	nop
-;	with	r0				; Yes!
-	sub	r0
+	move	r1,r0				; Heretic Tome: R1 = time debt
+	move	r0,#<TomeCount
+	ldw	(r0)
+	dec	r0
+	bmi	_RLDWS3300			; No Tome: drop it
+	nop
+	move	(<WeaponStateCount),r1		; Keep the debt
+	iwt	r15,#<_RLDWS2100		; and go on to the next state now
+	nop
+_RLDWS3300
+	sub	r0				; Counter = 0
+	move	(<WeaponStateCount),r0
+	bra	_RLDWS3500
+	nop
 _RLDWS3400
 	sbk					; Save New Counter
+_RLDWS3500
 ;
 ;	>>>   GET SPRITE IMAGERY   <<<
 ;

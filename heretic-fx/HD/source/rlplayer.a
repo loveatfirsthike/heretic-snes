@@ -69,6 +69,7 @@ _RLInitPlayer
 	sta	RadCount
 ;	lda	#0				; No Berserk Strength
 	sta	BerserkCount
+	sta	TomeCount			; Heretic Tome: none
 	ifn	useID4
 	sta	Berserk
 	endif

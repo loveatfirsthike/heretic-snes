@@ -13,7 +13,9 @@ ceilings. Everything Heretic is converted from `HERETIC1.WAD` by the Python buil
   each part has its own exit and carries your keys and inventory over, with no score screen in between.
 - Heretic textures, sprites, weapons (Staff, Gauntlets, Elven Wand, Ethereal Crossbow, Dragon Claw),
   monsters, palette and sky.
-- PC-style status bar with inventory: Quartz Flask, Shadowsphere, Ring of Invincibility, Torch.
+- PC-style status bar with inventory: Quartz Flask, Shadowsphere, Ring of Invincibility, Torch, and a
+  simplified Tome of Power (40 seconds of double damage and double fire rate for every weapon).
+  Inventory controls: hold Select, then L/R to choose an item and A to use it.
 - Heretic music (all 12 shareware songs) and sound effects on the SNES sound driver.
 - Heretic title, menus, fonts, intermission map with level names, and credits.
 - Pause-menu **CHEATS**: God Mode, Full Health, All Weapons + ammo, Level Select.
@@ -58,7 +60,8 @@ Every script prints its options with `-h`. Amiga jobs run with
    then the jobs `heretic_art.job` and `heretic_art_images.job` (about 2 h), then
    `py tools/heretic/heretic_skyfix.py --fx heretic-fx` and the job `heretic_hud.job`.
    The palette layout is fixed by `tools/heretic/palette_lock.json`.
-2. **Engine code**: `heretic_hudcode.py` and `heretic_gameplay.py` (`--fx heretic-fx --fork …`).
+2. **Engine code**: `heretic_hudcode.py` and `heretic_gameplay.py` (`--fx heretic-fx --fork …`), then
+   `heretic_tome.py --fx heretic-fx` (Tome of Power; rerun it whenever those two are rerun).
 3. **Music and sound**: `heretic_mus_to_snes.py HERETIC/HERETIC1.WAD --install heretic-fx`, then
    `heretic_sfx.py HERETIC/HERETIC1.WAD --install heretic-fx` (music first), then the job `heretic_sfx.job`.
 4. **Levels**: `heretic_levels.py --wad HERETIC/HERETIC1.WAD --fx heretic-fx`, then `--patch-asm`,
