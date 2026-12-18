@@ -818,12 +818,12 @@ wsCHAINSAWDOWN
 	dc.w	<wsCHAINSAWDOWN
 
 wsCHAINSAW
-	dc.w	<_RLReadyChainSaw		; wsCHAINSAW
+	dc.w	<_RLReadyWeapon			; wsCHAINSAW (Heretic Gauntlets: no idle sound)
 	dc.b	6
 	dc.b	wfSAWGA0
 	dc.w	<wsCHAINSAW1
 wsCHAINSAW1
-	dc.w	<_RLReadyChainSaw		; wsCHAINSAW1
+	dc.w	<_RLReadyWeapon			; wsCHAINSAW1 (Heretic Gauntlets: no idle sound)
 	dc.b	6
 	dc.b	wfSAWGB0
 	dc.w	<wsCHAINSAW

@@ -61,7 +61,8 @@ Every script prints its options with `-h`. Amiga jobs run with
    `py tools/heretic/heretic_skyfix.py --fx heretic-fx` and the job `heretic_hud.job`.
    The palette layout is fixed by `tools/heretic/palette_lock.json`.
 2. **Engine code**: `heretic_hudcode.py` and `heretic_gameplay.py` (`--fx heretic-fx --fork …`), then
-   `heretic_tome.py --fx heretic-fx` (Tome of Power; rerun it whenever those two are rerun).
+   `heretic_tome.py --fx heretic-fx` (Tome of Power) and `heretic_gauntlets.py --fx heretic-fx` (no
+   Gauntlets idle sound). Rerun both whenever those two are rerun.
 3. **Music and sound**: `heretic_mus_to_snes.py HERETIC/HERETIC1.WAD --install heretic-fx`, then
    `heretic_sfx.py HERETIC/HERETIC1.WAD --install heretic-fx` (music first), then the job `heretic_sfx.job`.
 4. **Levels**: `heretic_levels.py --wad HERETIC/HERETIC1.WAD --fx heretic-fx`, then `--patch-asm`,
