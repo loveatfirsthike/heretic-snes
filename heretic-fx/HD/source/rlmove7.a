@@ -532,7 +532,7 @@ _RLItemCode
 	dc.w	<(_IArmorBlue)			; ArmorBlue
 	dc.w	<(_ISoulSphere)			; SoulSphere
 	dc.w	<(_IInvRing)		; Invulnerable
-	dc.w	<(_IBerserk)			; Berserk
+	dc.w	<(_IInvTome)			; Berserk = Tome of Power
 	dc.w	<(_IInvShadow)			; Invisible
 	dc.w	<(_IRadiation)			; RadiationSuit
 	dc.w	<(_IComputerMap)		; ComputerMap

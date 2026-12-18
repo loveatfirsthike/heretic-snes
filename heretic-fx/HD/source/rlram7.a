@@ -524,6 +524,7 @@ InvCounts		ds.w	6		; #Carried, per item
 InvSel			ds.w	1		; Selected item (-1 = none)
 InvJoyNew		ds.w	1		; Joystick bits newly pressed
 InvRet			ds.w	1		; _RLInvUse return address
+TomeCount		ds.w	1		; Heretic Tome of Power countdown (VBlanks)
 CheatGod		ds.w	1		; Heretic cheat: God Mode (copy of _CheatGod)
 ;
 
