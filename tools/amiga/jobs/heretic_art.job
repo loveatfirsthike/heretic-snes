@@ -1,0 +1,13 @@
+; Heretic art: walls (MKWALL), images (MKWALL -i -c), textures (MKTEX), E1M1 (RIPDOOM), ROM
+CD HD:source
+Execute setuprl
+CD HD:source
+Execute RL:make/walls
+Execute RL:make/images
+Copy RL:rlwallimgdef#?.a HD:source/
+CD RL:binaries
+mktex -v -1
+RIPDOOM -LDOOMDATA:LEVELS/E1M1 -ORLLEV:E1M1 -H
+CD HD:source
+smake rl
+List HD:compbi

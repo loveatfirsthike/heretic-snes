@@ -1,0 +1,9 @@
+; Heretic SFX: compress the turbo table, relink (host ran heretic_sfx.py --install and touched
+; musicdrv.a, MUSICDAT.A, rlsound.a)
+CD HD:source
+Execute setuprl
+CD HD:source
+xc -v -iRLDATA:MUSIC/MUSIC_O -oRLDATA:MUSIC/MUSIC_O.C
+Echo "@@SFX-XC-DONE"
+smake rl
+List HD:compbi

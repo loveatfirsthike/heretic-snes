@@ -1,0 +1,5 @@
+xg -pRLART:CheatMenu -dRLDATA:ART/CheatMenu -ms -q1 -s32,14 -c15
+delete RLDATA:ART/CheatMenu.rgb
+xc -iRLDATA:ART/CheatMenu.map0 -oRLDATA:COMP/CheatMenu.map0
+xc -iRLDATA:ART/CheatMenu.def0 -oRLDATA:COMP/CheatMenu.def0
+touch rlmenus.a

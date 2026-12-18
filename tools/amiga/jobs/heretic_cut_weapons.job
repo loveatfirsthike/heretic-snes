@@ -1,0 +1,9 @@
+; Re-cut the gauntlets (ChainSaw) and dragon claw (ChainGun). Then: check sizes, touch rlcutdata.a +
+; rlcutdef.a, run relink.job
+CD HD:source
+Execute setuprl
+CD RL:
+stack 20000
+RL:CUTTER/Cutter RL:CUT/CutListChainGun
+RL:CUTTER/Cutter RL:CUT/CutListChainSaw
+Echo "@@CUT-DONE"

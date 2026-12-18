@@ -1,0 +1,36 @@
+; Heretic HUD + weapons + full re-image (palette changed): Cutter, xg art, MKWALL walls/images, MKTEX, RIPDOOM, ROM
+CD HD:source
+Execute setuprl
+CD RL:
+stack 20000
+RL:CUTTER/Cutter RL:CUT/CutListFist
+RL:CUTTER/Cutter RL:CUT/CutListPistol
+RL:CUTTER/Cutter RL:CUT/CutListShotGun
+RL:CUTTER/Cutter RL:CUT/CutListChainGun
+RL:CUTTER/Cutter RL:CUT/CutListChainSaw
+Echo "@@CUT-DONE"
+CD HD:source
+Execute RL:make/art/Status
+Execute RL:make/art/StatusFrag
+Execute RL:make/art/StatNum
+Execute RL:make/art/StatArms
+Execute RL:make/art/StatFaces
+Execute RL:make/art/MenuSkulls
+Execute RL:make/art/StatKeysBlue
+Execute RL:make/art/StatKeysYellow
+Execute RL:make/art/StatKeysRed
+join RLDATA:ART/StatKeysBlue.def0 RLDATA:ART/StatKeysYellow.def0 RLDATA:ART/StatKeysRed.def0 as RLDATA:ART/StatKeys.def0
+xc -iRLDATA:ART/StatKeys.def0 -oRLDATA:COMP/StatKeys.def0
+Echo "@@HUD-ART-DONE"
+CD HD:source
+Execute RL:make/walls
+Echo "@@WALLS-DONE"
+Execute RL:make/images
+Echo "@@IMAGES-DONE"
+Copy RL:rlwallimgdef#?.a HD:source/
+CD RL:binaries
+mktex -v -1
+RIPDOOM -LDOOMDATA:LEVELS/E1M1 -ORLLEV:E1M1 -H
+CD HD:source
+smake rl
+List HD:compbi

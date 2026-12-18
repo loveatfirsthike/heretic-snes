@@ -1,0 +1,11 @@
+; Heretic cheats menu: menu art -> xg, then relink (palette locked: no MKWALL)
+CD HD:source
+Execute setuprl
+CD HD:source
+Execute RL:make/art/MainMenu
+Execute RL:make/art/CheatMenu
+Execute RL:make/art/LevelMenu
+Echo "@@CHEAT-ART-DONE"
+CD HD:source
+smake rl
+List HD:compbi

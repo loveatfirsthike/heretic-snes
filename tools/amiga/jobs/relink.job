@@ -1,0 +1,6 @@
+; Relink only (host has already touched the changed .a files)
+CD HD:source
+Execute setuprl
+CD HD:source
+smake rl
+List HD:compbi

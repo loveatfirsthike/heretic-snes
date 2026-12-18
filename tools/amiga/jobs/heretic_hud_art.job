@@ -1,0 +1,17 @@
+; Heretic status bar art only (palette frozen): xg the HUD pieces, then relink
+CD HD:source
+Execute setuprl
+CD HD:source
+Execute RL:make/art/Status
+Execute RL:make/art/StatNum
+Execute RL:make/art/StatArms
+Execute RL:make/art/StatFaces
+Execute RL:make/art/StatKeysBlue
+Execute RL:make/art/StatKeysYellow
+Execute RL:make/art/StatKeysRed
+join RLDATA:ART/StatKeysBlue.def0 RLDATA:ART/StatKeysYellow.def0 RLDATA:ART/StatKeysRed.def0 as RLDATA:ART/StatKeys.def0
+xc -iRLDATA:ART/StatKeys.def0 -oRLDATA:COMP/StatKeys.def0
+Echo "@@HUD-ART-DONE"
+CD HD:source
+smake rl
+List HD:compbi

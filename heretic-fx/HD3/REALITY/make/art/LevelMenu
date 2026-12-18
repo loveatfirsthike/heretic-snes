@@ -1,0 +1,5 @@
+xg -pRLART:LevelMenu -dRLDATA:ART/LevelMenu -ms -q1 -s32,14 -c15
+delete RLDATA:ART/LevelMenu.rgb
+xc -iRLDATA:ART/LevelMenu.map0 -oRLDATA:COMP/LevelMenu.map0
+xc -iRLDATA:ART/LevelMenu.def0 -oRLDATA:COMP/LevelMenu.def0
+touch rlmenus.a

@@ -1,0 +1,15 @@
+; Heretic title, menus, cursor, fonts -> xg, then ROM (palette locked: no MKWALL)
+CD HD:source
+Execute setuprl
+CD HD:source
+Execute RL:make/art/Title
+Execute RL:make/art/MainMenu
+Execute RL:make/art/SkillMenu
+Execute RL:make/art/EpisodeMenu
+Execute RL:make/art/MenuSkulls
+Execute RL:make/art/TextFont
+Execute RL:make/art/rlfont
+Echo "@@MENU-ART-DONE"
+CD HD:source
+smake rl
+List HD:compbi

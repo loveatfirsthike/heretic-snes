@@ -1,0 +1,6 @@
+; RIPDOOM Heretic E1M1 only (no link): run heretic_stairs.py next, then relink.job
+CD HD:source
+Execute setuprl
+CD RL:binaries
+RIPDOOM -LDOOMDATA:LEVELS/E1M1 -ORLLEV:E1M1 -H
+List RLLEV:E1M1

@@ -1,0 +1,308 @@
+;**********************************************************************
+;*                                                                    *
+;*                       P R O J E C T :   R A G E                    *
+;*                                                                    *
+;*                            MAIN CODE MODULE                        *
+;*                                                                    *
+;**********************************************************************
+
+	include	rage.i
+	include	rle.i
+	include	snes.i
+	include	snesmac.i
+	include	rlweapons.i
+
+	public	RAGE
+
+	SECTION	MAIN,RELOC,BASE=$80000000,RORG=$400000
+
+;
+;	* * * * * * *       PROJECT: RAGE SNES/SFX       * * * * * * *
+;
+	dbr	?
+	dpr	0
+RAGE
+;
+;	* * * * * * *       ATTRACT MODE       * * * * * * *
+;
+RAGE2000
+	jsl	InitSNES			; Initialize SNES
+	mode	'A!'
+	lda	#0				; Heretic: inventory pad state (long: DBR unknown here)
+	sta	>InvSelHeld
+	sta	>InvSelUsed
+	sta	>InvMapPulse
+	sta	>InvVirt
+	sta	>InvVirtLast
+	sta	>InvVirtCnt
+	sta	>InvJoyLatch
+	ifn	usePAL
+	mode	'A!'
+	lda	#1
+	sta	_TitleCount
+	endif
+	ifn	useTITLE
+	jsl	Title				; Display Title Page
+	endif
+
+;
+;	* * * * * * *       NEW GAME       * * * * * * *
+;
+RAGE3000
+	mode	'A!'
+	lda	#0				; Start at Level E1M1
+;
+;	* * * * * * *       NEXT EPISODE       * * * * * * *
+;
+RAGE4000
+	sta	Level				; CURRENT LEVEL
+RAGE4100
+	lda	#100				; Player's Health
+	sta	_PlayerHealth
+	stz	_PlayerArmor			; Player's Armor
+	lda	#50				; Player's Bullets
+	sta	_PlayerBullets
+	stz	_PlayerShells			; Player's Shells
+	stz	_PlayerRockets			; Player's Rockets
+	stz	_PlayerCells			; Player's Cells
+	lda	#((wtbFist|wtbPistol)<<8)	; Pistol/Fist / No Keys
+	sta	_PlayerKeys
+	lda	#wtPistol			; Player's Weapon
+	sta	_PlayerWeapon
+	stz	_PlayerBackPack			; No BackPack
+	stz	_PlayerInv+0
+	stz	_PlayerInv+2
+	stz	_PlayerInv+4
+	stz	_PlayerInv+6
+	stz	_PlayerInv+8
+	stz	_PlayerInv+10
+	lda	#-1				; Heretic: empty inventory
+	sta	_PlayerInvSel
+	stz	ScoreSecret			; Player Didn't Get Episode Secret
+;
+	ifn	RECORDDEMO
+	lda	#-1				; Force Change of JOYData
+	sta	DemoJOY
+	stz	DemoIndex
+	lda	#1
+	sta	DemoCount
+	endif
+;
+;	* * * * * * *       NEXT LEVEL       * * * * * * *
+;
+RAGE5000
+	mode	'a!'
+	stz	_PlayerKeys			; No Keys
+;
+;	>>>   INITIALIZE RLENGINE   <<<
+;
+	jsl	_RLInit				; Initialize RLEngine
+	jsl	_RLInitLevel			; Initialize RLLevel
+;
+;	>>>   INITIALIZE AUTODEMO   <<<
+;
+	ifn	useDEMO
+	ldx	#0
+RAGE5200
+	lda	>E1M1DEMO,x
+	sta	>DemoData,x
+	inx
+	inx
+	cpx	#(E1M1DEMOE-E1M1DEMO)
+	bne	RAGE5200
+	endif
+
+;
+;	* * * * * * *       PLAY LEVEL       * * * * * * *
+;
+Stop
+	jsl	_RLMain0			; Run Reality_Engine
+
+;
+;	* * * * * * *       IDLE TIMEOUT RESET?       * * * * * * *
+;
+RAGE5500
+	ifn	IDLERESET
+	mode	'A!'
+	lda	IdleCount			; Idling for Approx. 30 Seconds?
+	cmp	#((60/4)*30)
+	bcc	RAGE7000			; No
+	jml	WarmBoot			; YES!  RESET MACHINE!
+	endif
+
+;
+;	* * * * * * *       FINISHED THIS LEVEL       * * * * * * *
+;
+RAGE7000
+	mode	'ax!'
+	ldy	Level				; CURRENT LEVEL
+;
+;	>>>   RESTART/DIED   <<<
+;
+	lda	ExitLevel			; NEXT, RESTART, DIED, SECRET?
+	bpl	RAGE7200
+	ife	useID2
+	inc	a				; -1 = RESTART, -2 = DIED
+	beq	RAGE5000			; RESTART
+	endif
+	mode	'A!'
+	lda	#100				; DIED -- RESTART WITH 100% HEALTH
+	sta	_PlayerHealth
+	bra	RAGE5000			; RESTART LEVEL
+;
+;	>>>   NEW GAME   <<<
+;
+	mode	'a'
+RAGE7200
+	cmp	#<$4c52				; NEW GAME
+	bne	RAGE7300
+	lda	ExitLevel+1
+	mode	'A!'
+	and	#$00ff
+	bra	RAGE4000
+	mode	'a'
+RAGE7300
+	cmp	#51				; SECRET LEVEL
+	beq	RAGE7700
+;
+;	>>>   NORMAL EXIT   <<<
+;
+RAGE7500
+	tyx					; NEXT LEVEL
+	lda	>NextLevelI,x
+	bra	RAGE7800
+;
+;	>>>   SECRET EXIT   <<<
+;
+RAGE7700
+	sta	ScoreSecret			; Player Got Episode Secret
+	tyx					; Heretic: per-slot secret exit
+	lda	>SecretLevelI,x
+;
+;	>>>   NEXT LEVEL VALID?   <<<
+;
+RAGE7800
+	tay					; New Level#
+	asl	a				; Level Valid?
+	tax
+	lda	>EMNUMVERTEXESTable,x
+	beq	RAGE7500			; NO!  SKIP IT!
+	sty	Level				; Save Level#
+
+	ife	useIMAGINEER
+	lda	_SkillLevel			; Player's Skill Level
+	cmp	#2				; Hurt Me Plent/Ultra-Violence/Nightmare?
+	bcs	RAGE7900			; Yes
+	cpy	#27				; Heretic: one 16-slot episode, no early stop
+	beq	RAGE9200 ;RAGE7820	; RAGE9200
+	dec	a
+	beq	RAGE7900
+	cpy	#27				; Heretic: no early stop for skill 1 either
+RAGE7820
+	beq	RAGE9200
+	endif
+
+;
+;	>>>   UPDATE PLAYER VARIABLES   <<<
+;
+RAGE7900
+	mode	'A!'
+	lda	PlayerObject+rloHealth		; Player's Health
+	sta	_PlayerHealth
+	lda	PlayerArmor			; Player's Armor
+	sta	_PlayerArmor
+	lda	PlayerKeys			; Player's Keys/Arms
+	sta	_PlayerKeys
+	lda	WeaponBullets			; Player's Bullets
+	sta	_PlayerBullets
+	lda	WeaponShells			; Player's Shells
+	sta	_PlayerShells
+	lda	WeaponRockets			; Player's Rockets
+	sta	_PlayerRockets
+	lda	WeaponCells			; Player's Cells
+	sta	_PlayerCells
+	lda	WeaponType			; Player's Weapon
+	sta	_PlayerWeapon
+	lda	BackPack			; Player's BackPack
+	and	#$00ff
+	sta	_PlayerBackPack
+	jsr	RAGESaveInv			; Heretic: keep the inventory
+
+;
+;	* * * * * * *       SCORE SCREEN       * * * * * * *
+;
+RAGE8000
+	ifn	useSCORE
+	ldx	Level				; Heretic: 2nd/3rd part of a split map?
+	lda	>ContLevelI,x
+	and	#$00ff
+	bne	RAGE8100			; Yes, no Score Screen
+	jsl	Score				; Score Screen
+RAGE8100
+	endif
+	mode	'A!'
+	lda	Level				; Current Level
+	cmp	#27				; GAME OVER?
+	beq	RAGE9000			; YES!
+	jmp	RAGE5000			; Next Level (one 16-slot episode)
+RAGE8500
+	jmp	RAGE4100			; Next Episode
+
+;
+;	* * * * * * *       GAME OVER       * * * * * * *
+;
+RAGE9000
+	ifn	usePAL
+	mode	'A!'
+	lda	#4				; Display Credits Page 1
+	sta	_TitleCount
+	jsl	Title
+	mode	'A!'
+	lda	#8				; Display Credits Page 2
+	sta	_TitleCount
+	jsl	Title
+	endif
+RAGE9200
+	mode	'A!'
+	stz	_ResetCount			; Force Credits Display
+	jsl	CheckSumVars
+	jmp	RAGE2000
+
+;
+;	>>>   HERETIC: SAVE THE INVENTORY AT LEVEL END   <<<
+;
+	mode	'A'
+RAGESaveInv
+	lda	>InvCounts+0
+	sta	>_PlayerInv+0
+	lda	>InvCounts+2
+	sta	>_PlayerInv+2
+	lda	>InvCounts+4
+	sta	>_PlayerInv+4
+	lda	>InvCounts+6
+	sta	>_PlayerInv+6
+	lda	>InvCounts+8
+	sta	>_PlayerInv+8
+	lda	>InvCounts+10
+	sta	>_PlayerInv+10
+	lda	>InvSel
+	sta	>_PlayerInvSel
+	rts
+
+
+;
+;	* * * * * * *       NEXT LEVEL INDEX       * * * * * * *
+;
+; heretic_levels.py: E1 laid over 16 slots
+NextLevelI
+	dc.b	01, 02, 03, 04, 05, 06, 07, 08, 09
+	dc.b	10, 11, 12, 13, 14, 27, 12, 27, 27
+	dc.b	27, 27, 27, 27, 27, 27, 27, 27, 27
+SecretLevelI
+	dc.b	01, 02, 03, 04, 05, 06, 07, 08, 09
+	dc.b	10, 15, 15, 13, 14, 27, 12, 27, 27
+	dc.b	27, 27, 27, 27, 27, 27, 27, 27, 27
+ContLevelI
+	dc.b	00, 00, 01, 00, 00, 01, 01, 00, 01
+	dc.b	01, 00, 01, 00, 01, 00, 00, 00, 00
+	dc.b	00, 00, 00, 00, 00, 00, 00, 00, 00

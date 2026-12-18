@@ -1,0 +1,26 @@
+   HERETIC (1994) - RAVEN SW    |   REALITY ENGINE / DOOM-FX    
+--------------------------------|--------------------------------
+PROJECT DIRECTOR                |ENGINE, PORT & ACCESS TOOLS    
+  BRIAN RAFFEL                  |  RANDY LINDEN                  
+                                |                                
+PROGRAMMING                     |PROGRAMMING              
+  BEN GOKEY, CHRIS RHINEHART    |  RON STAGG, CLAUDE                     
+                                |                                
+LEVEL DESIGN                    |PROJECT MANAGEMENT              
+  MICHAEL RAYMOND-JUDY          |  KELLY ZMAK, VINCE BRACKEN     
+  ERIC C. BIESSMAN, TIM MOORE   |                                
+                                |SCULPTURED SOFTWARE ARTISTS     
+ARTISTS                         |  MICHAEL D. HUNTER             
+  SHANE GURNO, BRIAN RAFFEL     |  BRYAN JACOBS                  
+  STEVE RAFFEL, BRIAN PELLETIER |  VIRGINIA SARGENT              
+  JAMES SUMWALT                 |                                
+                                |SNES AUDIO & SOUND DRIVER       
+MUSIC & SOUND EFFECTS           |  PAUL WEBB, BOB DAYLEY         
+  KEVIN SCHILDER                |                                
+                                |SPECIAL THANKS                  
+EXECUTIVE PRODUCER              |  JOHN COFFEY, JEFF HUGHES      
+  JOHN ROMERO (ID SOFTWARE)     |  JODI HARVEY, GEORGE METOS     
+                                |  KEVIN KRALIAN, JOHN MORGAN    
+ENGINE & AUDIO TOOLS            |                                
+  JOHN CARMACK, JOHN ROMERO     |SNES HERETIC CONVERSION        
+  PAUL RADEK                    |  JEREMYSART.COM          

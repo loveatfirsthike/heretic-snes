@@ -1,0 +1,5 @@
+; Build the Reality Engine ROM (smake rl) from the mounted DOOM-FX tree
+CD HD:source
+Execute setuprl
+smake rl
+List HD:compbi

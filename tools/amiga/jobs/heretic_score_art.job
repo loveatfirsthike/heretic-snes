@@ -1,0 +1,11 @@
+; Heretic intermission art (heretic_intermission.py) -> xg (palette locked: no MKWALL)
+CD HD:source
+Execute setuprl
+CD HD:source
+Execute RL:make/art/ScoreE1
+Execute RL:make/art/Score
+Execute RL:make/art/ScoreNum
+Execute RL:make/art/ScoreSplat
+Execute RL:make/art/ScoreHere
+Echo "@@SCORE-ART-DONE"
+List RLDATA:ART/Score#?

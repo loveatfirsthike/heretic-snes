@@ -1,0 +1,8 @@
+; Convert Heretic E1M1 (DOOMDATA:LEVELS/E1M1) with RIPDOOM, then build the ROM
+CD HD:source
+Execute setuprl
+CD RL:binaries
+RIPDOOM -LDOOMDATA:LEVELS/E1M1 -ORLLEV:E1M1 -H
+List RLLEV:E1M1
+CD HD:source
+smake rl

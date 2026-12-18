@@ -1,0 +1,37 @@
+# ALLOW-LIST: everything is ignored unless listed below.
+# Never commit WADs, ROMs, converted Heretic/Doom data, emulators, Amiga system files or videos.
+/*
+
+!/.gitignore
+!/README.md
+!/LICENSE
+!/credits.txt
+!/notes/
+!/tools/
+
+# DOOM-FX engine source as modified for Heretic (GPLv3) + Amiga make scripts
+!/heretic-fx/
+/heretic-fx/*
+!/heretic-fx/HD/
+/heretic-fx/HD/*
+!/heretic-fx/HD/source/
+!/heretic-fx/HD3/
+/heretic-fx/HD3/*
+!/heretic-fx/HD3/REALITY/
+/heretic-fx/HD3/REALITY/*
+!/heretic-fx/HD3/REALITY/make/
+
+# never, even inside allowed folders
+*.wad
+*.WAD
+*.sfc
+*.smc
+*.rom
+*.adf
+*.o
+*.mp4
+__pycache__/
+*.pyc
+/tools/crispy/*.log
+/heretic-fx/HD/source/*.SEC
+/heretic-fx/HD/source/XBAND/

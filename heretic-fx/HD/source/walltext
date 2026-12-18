@@ -1,0 +1,297 @@
+MKWALL 3.6 Make WALL/IMAGE Data
+
+Processing  Wall #000  <_SKY1>
+File PathName          <DOOMIFF:WALLS/_SKY1>
+Dimensions             (128X,128Y)
+119 New, 0 Old, 9 Partial
+16384 Pixels, 16371 PixelsUsed, 99%
+
+Processing  Wall #001  <_SKY2>
+File PathName          <DOOMIFF:WALLS/_SKY2>
+Dimensions             (128X,128Y)
+0 New, 128 Old, 0 Partial
+16384 Pixels, 0 PixelsUsed, 0%
+
+Processing  Wall #002  <CHAINMAN>
+File PathName          <DOOMIFF:WALLS/CHAINMAN>
+Dimensions             (256X,128Y)
+202 New, 54 Old, 0 Partial
+32768 Pixels, 23242 PixelsUsed, 70%
+
+Processing  Wall #003  <CHAINSD>
+File PathName          <DOOMIFF:WALLS/CHAINSD>
+Dimensions             (64X,128Y)
+58 New, 0 Old, 6 Partial
+8192 Pixels, 7499 PixelsUsed, 91%
+
+Processing  Wall #004  <CSTLRCK>
+File PathName          <DOOMIFF:WALLS/CSTLRCK>
+Dimensions             (64X,128Y)
+63 New, 0 Old, 1 Partial
+8192 Pixels, 7832 PixelsUsed, 95%
+
+Processing  Wall #005  <CTYSTCI1>
+File PathName          <DOOMIFF:WALLS/CTYSTCI1>
+Dimensions             (64X,128Y)
+63 New, 0 Old, 1 Partial
+8192 Pixels, 7646 PixelsUsed, 93%
+
+Processing  Wall #006  <CTYSTCI2>
+File PathName          <DOOMIFF:WALLS/CTYSTCI2>
+Dimensions             (64X,128Y)
+53 New, 10 Old, 1 Partial
+8192 Pixels, 6511 PixelsUsed, 79%
+
+Processing  Wall #007  <CTYSTCI4>
+File PathName          <DOOMIFF:WALLS/CTYSTCI4>
+Dimensions             (64X,128Y)
+64 New, 0 Old, 0 Partial
+8192 Pixels, 7626 PixelsUsed, 93%
+
+Processing  Wall #008  <CTYSTUC1>
+File PathName          <DOOMIFF:WALLS/CTYSTUC1>
+Dimensions             (64X,128Y)
+64 New, 0 Old, 0 Partial
+8192 Pixels, 7521 PixelsUsed, 91%
+
+Processing  Wall #009  <CTYSTUC2>
+File PathName          <DOOMIFF:WALLS/CTYSTUC2>
+Dimensions             (64X,128Y)
+64 New, 0 Old, 0 Partial
+8192 Pixels, 7670 PixelsUsed, 93%
+
+Processing  Wall #010  <CTYSTUC3>
+File PathName          <DOOMIFF:WALLS/CTYSTUC3>
+Dimensions             (64X,128Y)
+64 New, 0 Old, 0 Partial
+8192 Pixels, 7458 PixelsUsed, 91%
+
+Processing  Wall #011  <CTYSTUC4>
+File PathName          <DOOMIFF:WALLS/CTYSTUC4>
+Dimensions             (64X,128Y)
+32 New, 32 Old, 0 Partial
+8192 Pixels, 3776 PixelsUsed, 46%
+
+Processing  Wall #012  <CTYSTUC5>
+File PathName          <DOOMIFF:WALLS/CTYSTUC5>
+Dimensions             (64X,128Y)
+64 New, 0 Old, 0 Partial
+8192 Pixels, 7397 PixelsUsed, 90%
+
+Processing  Wall #013  <DMNMSK>
+File PathName          <DOOMIFF:WALLS/DMNMSK>
+Dimensions             (128X,128Y)
+128 New, 0 Old, 0 Partial
+16384 Pixels, 14495 PixelsUsed, 88%
+
+Processing  Wall #014  <DOOREXIT>
+File PathName          <DOOMIFF:WALLS/DOOREXIT>
+Dimensions             (64X,96Y)
+64 New, 0 Old, 0 Partial
+6144 Pixels, 5917 PixelsUsed, 96%
+
+Processing  Wall #015  <DOORSTON>
+File PathName          <DOOMIFF:WALLS/DOORSTON>
+Dimensions             (64X,128Y)
+61 New, 0 Old, 3 Partial
+8192 Pixels, 6184 PixelsUsed, 75%
+
+Processing  Wall #016  <DOORWOOD>
+File PathName          <DOOMIFF:WALLS/DOORWOOD>
+Dimensions             (64X,128Y)
+63 New, 0 Old, 1 Partial
+8192 Pixels, 5233 PixelsUsed, 63%
+
+Processing  Wall #017  <DRIPWALL>
+File PathName          <DOOMIFF:WALLS/DRIPWALL>
+Dimensions             (32X,128Y)
+32 New, 0 Old, 0 Partial
+4096 Pixels, 2815 PixelsUsed, 68%
+
+Processing  Wall #018  <GRSKULL1>
+File PathName          <DOOMIFF:WALLS/GRSKULL1>
+Dimensions             (64X,128Y)
+56 New, 0 Old, 8 Partial
+8192 Pixels, 7602 PixelsUsed, 92%
+
+Processing  Wall #019  <GRSKULL2>
+File PathName          <DOOMIFF:WALLS/GRSKULL2>
+Dimensions             (128X,128Y)
+117 New, 0 Old, 11 Partial
+16384 Pixels, 15034 PixelsUsed, 91%
+
+Processing  Wall #020  <GRSKULL3>
+File PathName          <DOOMIFF:WALLS/GRSKULL3>
+Dimensions             (128X,128Y)
+117 New, 0 Old, 11 Partial
+16384 Pixels, 16043 PixelsUsed, 97%
+
+Processing  Wall #021  <GRSTNPB>
+File PathName          <DOOMIFF:WALLS/GRSTNPB>
+Dimensions             (64X,128Y)
+63 New, 0 Old, 1 Partial
+8192 Pixels, 7809 PixelsUsed, 95%
+
+Processing  Wall #022  <GRSTNPBV>
+File PathName          <DOOMIFF:WALLS/GRSTNPBV>
+Dimensions             (64X,128Y)
+62 New, 0 Old, 2 Partial
+8192 Pixels, 7783 PixelsUsed, 95%
+
+Processing  Wall #023  <GRSTNPBW>
+File PathName          <DOOMIFF:WALLS/GRSTNPBW>
+Dimensions             (64X,128Y)
+63 New, 0 Old, 1 Partial
+8192 Pixels, 7797 PixelsUsed, 95%
+
+Processing  Wall #024  <METL1>
+File PathName          <DOOMIFF:WALLS/METL1>
+Dimensions             (64X,128Y)
+60 New, 0 Old, 4 Partial
+8192 Pixels, 3600 PixelsUsed, 43%
+
+Processing  Wall #025  <METL2>
+File PathName          <DOOMIFF:WALLS/METL2>
+Dimensions             (64X,128Y)
+16 New, 48 Old, 0 Partial
+8192 Pixels, 806 PixelsUsed, 9%
+
+Processing  Wall #026  <MOSSRCK1>
+File PathName          <DOOMIFF:WALLS/MOSSRCK1>
+Dimensions             (128X,128Y)
+100 New, 26 Old, 2 Partial
+16384 Pixels, 12660 PixelsUsed, 77%
+
+Processing  Wall #027  <ORNGRAY>
+File PathName          <DOOMIFF:WALLS/ORNGRAY>
+Dimensions             (64X,100Y)
+62 New, 0 Old, 2 Partial
+6400 Pixels, 6214 PixelsUsed, 97%
+
+Processing  Wall #028  <RCKSNMUD>
+File PathName          <DOOMIFF:WALLS/RCKSNMUD>
+Dimensions             (64X,128Y)
+63 New, 0 Old, 1 Partial
+8192 Pixels, 8068 PixelsUsed, 98%
+
+Processing  Wall #029  <REDWALL>
+File PathName          <DOOMIFF:WALLS/REDWALL>
+Dimensions             (64X,128Y)
+64 New, 0 Old, 0 Partial
+8192 Pixels, 7947 PixelsUsed, 97%
+
+Processing  Wall #030  <SAINT1>
+File PathName          <DOOMIFF:WALLS/SAINT1>
+Dimensions             (64X,128Y)
+64 New, 0 Old, 0 Partial
+8192 Pixels, 4957 PixelsUsed, 60%
+
+Processing  Wall #031  <SANDSQ2>
+File PathName          <DOOMIFF:WALLS/SANDSQ2>
+Dimensions             (64X,128Y)
+64 New, 0 Old, 0 Partial
+8192 Pixels, 7153 PixelsUsed, 87%
+
+Processing  Wall #032  <SKULLSB1>
+File PathName          <DOOMIFF:WALLS/SKULLSB1>
+Dimensions             (64X,128Y)
+62 New, 0 Old, 2 Partial
+8192 Pixels, 5523 PixelsUsed, 67%
+
+Processing  Wall #033  <SKULLSB2>
+File PathName          <DOOMIFF:WALLS/SKULLSB2>
+Dimensions             (128X,128Y)
+85 New, 34 Old, 9 Partial
+16384 Pixels, 9032 PixelsUsed, 55%
+
+Processing  Wall #034  <SNDBLCKS>
+File PathName          <DOOMIFF:WALLS/SNDBLCKS>
+Dimensions             (128X,128Y)
+128 New, 0 Old, 0 Partial
+16384 Pixels, 15297 PixelsUsed, 93%
+
+Processing  Wall #035  <SNDCHNKS>
+File PathName          <DOOMIFF:WALLS/SNDCHNKS>
+Dimensions             (64X,128Y)
+64 New, 0 Old, 0 Partial
+8192 Pixels, 6467 PixelsUsed, 78%
+
+Processing  Wall #036  <SNDPLAIN>
+File PathName          <DOOMIFF:WALLS/SNDPLAIN>
+Dimensions             (64X,128Y)
+64 New, 0 Old, 0 Partial
+8192 Pixels, 7207 PixelsUsed, 87%
+
+Processing  Wall #037  <SPINE1>
+File PathName          <DOOMIFF:WALLS/SPINE1>
+Dimensions             (64X,128Y)
+61 New, 3 Old, 0 Partial
+8192 Pixels, 7390 PixelsUsed, 90%
+
+Processing  Wall #038  <SPINE2>
+File PathName          <DOOMIFF:WALLS/SPINE2>
+Dimensions             (64X,128Y)
+64 New, 0 Old, 0 Partial
+8192 Pixels, 6619 PixelsUsed, 80%
+
+Processing  Wall #039  <SQPEB1>
+File PathName          <DOOMIFF:WALLS/SQPEB1>
+Dimensions             (64X,128Y)
+64 New, 0 Old, 0 Partial
+8192 Pixels, 8045 PixelsUsed, 98%
+
+Processing  Wall #040  <STNGLS1>
+File PathName          <DOOMIFF:WALLS/STNGLS1>
+Dimensions             (128X,128Y)
+116 New, 6 Old, 6 Partial
+16384 Pixels, 10989 PixelsUsed, 67%
+
+Processing  Wall #041  <SW1OFF>
+File PathName          <DOOMIFF:WALLS/SW1OFF>
+Dimensions             (64X,128Y)
+24 New, 40 Old, 0 Partial
+8192 Pixels, 1514 PixelsUsed, 18%
+
+Processing  Wall #042  <SW1ON>
+File PathName          <DOOMIFF:WALLS/SW1ON>
+Dimensions             (64X,128Y)
+19 New, 45 Old, 0 Partial
+8192 Pixels, 1231 PixelsUsed, 15%
+
+Processing  Wall #043  <SW2OFF>
+File PathName          <DOOMIFF:WALLS/SW2OFF>
+Dimensions             (64X,128Y)
+25 New, 39 Old, 0 Partial
+8192 Pixels, 1564 PixelsUsed, 19%
+
+Processing  Wall #044  <SW2ON>
+File PathName          <DOOMIFF:WALLS/SW2ON>
+Dimensions             (64X,128Y)
+15 New, 49 Old, 0 Partial
+8192 Pixels, 980 PixelsUsed, 11%
+
+Processing  Wall #045  <TMBSTON1>
+File PathName          <DOOMIFF:WALLS/TMBSTON1>
+Dimensions             (64X,48Y)
+64 New, 0 Old, 0 Partial
+3072 Pixels, 2957 PixelsUsed, 96%
+
+Processing  Wall #046  <TMBSTON2>
+File PathName          <DOOMIFF:WALLS/TMBSTON2>
+Dimensions             (64X,48Y)
+64 New, 0 Old, 0 Partial
+3072 Pixels, 2946 PixelsUsed, 95%
+
+Processing  Wall #047  <TRISTON1>
+File PathName          <DOOMIFF:WALLS/TRISTON1>
+Dimensions             (64X,128Y)
+63 New, 0 Old, 1 Partial
+8192 Pixels, 8107 PixelsUsed, 98%
+
+Processing  Wall #048  <WOODWL>
+File PathName          <DOOMIFF:WALLS/WOODWL>
+Dimensions             (64X,128Y)
+64 New, 0 Old, 0 Partial
+8192 Pixels, 6725 PixelsUsed, 82%
+
+TOTALS: 481536 Pixels, 361259 Pixels Used, 75%

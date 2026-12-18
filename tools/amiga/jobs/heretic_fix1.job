@@ -1,0 +1,14 @@
+; Raven logo, message fonts, gameplay/message source patches, music -> ROM (no MKWALL)
+; (the art make scripts end in 'touch', which this AmigaDOS lacks: touch Logo2.a, rltext.a, sys.a,
+;  score.a, legal.a from the host before running this job)
+CD HD:source
+Execute setuprl
+CD HD:source
+Execute RL:make/art/Logo2
+Execute RL:make/art/Logo2.c
+Execute RL:make/art/TextFont
+Execute RL:make/art/rlfont
+Echo "@@FIX1-ART-DONE"
+CD HD:source
+smake rl
+List HD:compbi
