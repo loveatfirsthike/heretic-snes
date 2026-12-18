@@ -156,6 +156,25 @@ emu.addEventCallback(function()
   end
 end, emu.eventType.startFrame)
 
+-- env APULOG = "fromFrame,toFrame": log CPU writes to the APU ports ($2140-$2143) -> apu.txt
+-- (sound effect requests show up here; used to check which sounds a weapon triggers).
+local apuFrom, apuTo = string.match(os.getenv("APULOG") or "", "(%d+),(%d+)")
+if apuFrom then
+  apuFrom, apuTo = tonumber(apuFrom), tonumber(apuTo)
+  local fh = io.open(dir .. "/apu.txt", "w")
+  local function onApu(address, value)
+    if fh and frame >= apuFrom and frame <= apuTo then
+      fh:write(string.format("%d %06X %02X\n", frame, address, value)); fh:flush()
+    end
+  end
+  for bank = 0, 0xFF do           -- the ports are mirrored in banks $00-$3F and $80-$BF
+    if bank < 0x40 or (bank >= 0x80 and bank < 0xC0) then
+      local a = bank * 0x10000 + 0x2140
+      emu.addMemoryCallback(onApu, emu.callbackType.write, a, a + 3, emu.cpuType.snes, emu.memType.snesMemory)
+    end
+  end
+end
+
 -- Input must be injected when the game polls the pad, or the real
 -- (empty) controller state overwrites it during gameplay.
 emu.addEventCallback(function()
