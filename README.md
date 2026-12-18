@@ -4,6 +4,8 @@ A total conversion of **Heretic** (Raven Software, 1994), shareware Episode 1 *C
 **Super Nintendo with the Super FX 2 chip**. It runs on Randy Linden's *Reality Engine* from
 [DOOM-FX](https://github.com/RandalLinden/DOOM-FX), the engine behind SNES Doom (1995).
 
+The most up to date built .sfc file can be found under "Releases".
+
 The renderer stays as Randy built it: 65816 + Super FX 2, forward-facing sprites, solid-colour floors and
 ceilings. Everything Heretic is converted from `HERETIC1.WAD` by the Python build scripts in this repository.
 
