@@ -1,0 +1,9 @@
+; Heretic art after tools/heretic/mkwall.py (Python MKWALL, walls + images): textures (MKTEX), E1M1 (RIPDOOM), ROM
+CD HD:source
+Execute setuprl
+CD RL:binaries
+mktex -v -1
+RIPDOOM -LDOOMDATA:LEVELS/E1M1 -ORLLEV:E1M1 -H
+CD HD:source
+smake rl
+List HD:compbi
