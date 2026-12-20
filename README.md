@@ -38,8 +38,9 @@ your own copy of the shareware `HERETIC1.WAD`.
 
 ## Building
 
-DOOM-FX only builds on an emulated Amiga. Expect an afternoon for the first build; the full art pass alone
-takes about 2 hours of emulated Amiga time. The steps below follow the working pipeline. A from-scratch build
+DOOM-FX only builds on an emulated Amiga. Walls and sprites are packed on the PC by `tools/heretic/mkwall.py`,
+a Python port of MKWALL with byte-identical output that takes seconds instead of about 2 hours of emulated
+Amiga time. The steps below follow the working pipeline. A from-scratch build
 on another PC has not been verified yet, so issues and pull requests are welcome.
 
 ### Requirements
@@ -59,9 +60,10 @@ Every script prints its options with `-h`. Amiga jobs run with
 `py tools/amiga/uae.py run tools/amiga/jobs/<job>.job --tree heretic-fx --timeout 3000`.
 
 1. **Art, palette, HUD, menus**: `py tools/heretic/heretic_art.py HERETIC/HERETIC1.WAD --fx heretic-fx --fork DOOM-FX-master/DOOM-FX-master_community_fork`,
-   then the jobs `heretic_art.job` and `heretic_art_images.job` (about 2 h), then
+   then `py tools/heretic/mkwall.py --fx heretic-fx both` and the job `heretic_tex.job` (MKTEX, ROM), then
    `py tools/heretic/heretic_skyfix.py --fx heretic-fx` and the job `heretic_hud.job`.
-   The palette layout is fixed by `tools/heretic/palette_lock.json`.
+   The palette layout is fixed by `tools/heretic/palette_lock.json`. The jobs `heretic_art.job` and
+   `heretic_art_images.job` do the same packing with the original Amiga MKWALL (about 2 h).
 2. **Engine code**: `heretic_hudcode.py` and `heretic_gameplay.py` (`--fx heretic-fx --fork …`), then
    `heretic_tome.py --fx heretic-fx` (Tome of Power) and `heretic_gauntlets.py --fx heretic-fx` (no
    Gauntlets idle sound). Rerun both whenever those two are rerun.

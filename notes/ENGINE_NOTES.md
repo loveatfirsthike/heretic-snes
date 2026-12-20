@@ -51,6 +51,10 @@ Sources: `DOOM-FX-master/source` (Randy Linden's original) and the community for
   Offsets are ignored: images are bottom-anchored on the floor, so a tall transparent pad + 1 dark
   anchor pixel lifts wall torches. Strips: bottom-up, `$00,$00-$7F` skip / `$00,$80-$FF,c` repeat.
 - **Banks**: MKWALL may use ROM banks $01-$0D and $18-$3F; writes `RL:rlwallimgdef0-3.a` (copy to HD:source).
+- **Python MKWALL** (`tools/heretic/mkwall.py`): byte-identical port (checked on every output file), seconds
+  instead of ~2 h. Strip search order: a full copy anywhere (banks 63..0, offsets high..low), else the
+  longest bank-tail/strip-head overlap (ties: higher bank), else append to the first bank with room.
+  Walls #0/#1 (skies) are stored raw; still run `heretic_skyfix.py` afterwards.
 - **Middle textures** on two-sided lines are drawn solid: the converter strips see-through ones.
 
 ## HUD + player weapons (tools/heretic/heretic_hud.py, called by heretic_art.py)
@@ -60,7 +64,7 @@ Sources: `DOOM-FX-master/source` (Randy Linden's original) and the community for
 - Blocks now hold Heretic colours (weighted k-medoids, 15 each): 0 status bar, 8 life gem (was faces),
   9 staff + ARMS, 10 wand, 11 crossbow, 12 claw, 13 gauntlets, 14 FONTB digits (gold) + key gems.
   Remaining Heretic colours fill the other slots; ~26 rare ones merge into neighbours. A palette
-  change means MKWALL walls + images must be rebuilt (~2 h).
+  change means walls + images must be repacked (`mkwall.py`, seconds; Amiga MKWALL ~2 h).
 - **Title** (`title.a`): Mode 1 BG1 4bpp, 8 sub-palettes (pixel = pal*16+i, xg keeps Title.rgb ->
   own CGRAM), 256x224 used of the 320x224 IFF, defs at VRAM $0000/$2000 (<= 1024 tiles).
   Heretic TITLE 320x200 -> 256x224 is aspect-correct. TextFont on the title uses palette 3 idx 7/11.
