@@ -66,6 +66,9 @@ DRUMS = {35: (46, 36), 36: (46, 36), 37: (42, 79), 38: (42, 75), 39: (42, 77), 4
          75: (43, 78), 76: (43, 76), 77: (43, 74), 60: (43, 70), 61: (43, 67), 62: (43, 72), 63: (43, 69),
          64: (43, 64)}
 DRUM_HOLD = 0.20            # seconds a drum hit occupies its voice
+# sustained background instruments (BSN ids): they yield voices to the other parts (lower priority when
+# the voices are allocated, and in the driver's best-fit), instead of cutting them off
+PAD_BSN = set()
 
 
 def gm_bsn(prog):
@@ -226,7 +229,7 @@ def allocate(notes, voices, rate, end_mus):
         else:
             bsn, pitch = gm_bsn(n['prog']), n['note']
             t0, t1 = q(n['t0']), q(n['t1'])
-            prio = 2
+            prio = 1.5 if bsn in PAD_BSN else 2
         if t1 <= t0:
             t1 = t0 + 1
         ev.append(dict(n, t0=t0, t1=t1, bsn=bsn, pitch=pitch, prio=prio))
@@ -329,6 +332,8 @@ def emit_note(out, cur, pitch, dur):
 def compile_track(tr, v, length, tempo, donors, is_first, effects_mask, voice_mask):
     out = bytearray()
     prio = 200 if tr[0]['ch'] == 15 and tr[0]['bsn'] in (46, 42) else (140 if tr[0]['ch'] != 15 else 110)
+    if tr[0]['ch'] != 15 and tr[0]['bsn'] in PAD_BSN:
+        prio = 125
     out += bytes([0xE5, 5, 0, voice_mask, 0xF3, prio])      # best-fit over the music voices
     if is_first:
         out += bytes([0xFA, tempo, 0xE9, effects_mask])

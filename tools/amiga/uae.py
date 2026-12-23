@@ -206,6 +206,7 @@ def config_text(tree, show):
         'gfx_width=800\ngfx_height=600\n'
         'gfx_fullscreen_amiga=false\n'
         'win32.start_minimized=' + ('false' if show else 'true') + '\n'
+        'win32.start_not_captured=true\n'      # never take the user's mouse
         'win32.inactive_pause=false\n'
         'win32.active_priority=1\n'
         'win32.inactive_priority=1\n'
@@ -254,7 +255,13 @@ def launch(tree, show, gui=False):
     args = [WINUAE, '-portable', '-config=' + CONFIG]
     if gui:
         args += ['-s', 'use_gui=yes']
-    return subprocess.Popen(args, cwd=WINUAE_DIR)
+    # headless: minimized and never brought to the front (the window used to trap the mouse and keyboard)
+    si = None
+    if not show and os.name == 'nt':
+        si = subprocess.STARTUPINFO()
+        si.dwFlags |= subprocess.STARTF_USESHOWWINDOW
+        si.wShowWindow = 7        # SW_SHOWMINNOACTIVE
+    return subprocess.Popen(args, cwd=WINUAE_DIR, startupinfo=si)
 
 
 def run(jobfile, tree, timeout, show):

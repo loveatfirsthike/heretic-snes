@@ -42,6 +42,9 @@ SRC_HZ = 11025
 TICKS_PER_S = 60
 ITEMUP_EFFECTS = (5, 6, 7)
 ITEMUP_WAVE = 3
+# effects that become new streamed samples: (effects, unused wave number, lump). Their BSN is re-pointed
+# at the wave; the blob is an orphan chunk that MUSIC_O points at (streamed, never uploaded).
+STREAMED = [(ITEMUP_EFFECTS, ITEMUP_WAVE, 'ITEMUP')]
 
 # Doom wave -> Heretic lump. Monster slots follow heretic_convert.py's pairing
 # (Gargoyle=LostSoul, Fire Gargoyle=Cacodemon, Golem=Demon, Nitrogolem=Imp, Undead Warrior=Sergeant,
@@ -237,42 +240,49 @@ def main():
         rep.append('| %d | %s | %s | %s | %.0f | %.2f | %d (%d) |' % (
             w, ' '.join(names.get(e, str(e)) for e in users[w]), lump, kind, rate, secs, size, cap))
 
-    # itemup: chime -> sampled ITEMUP on wave 3, streamed like the other turbo effects
-    src_hz, pcm = dmx(wad['ITEMUP'])
-    brr, rate, secs = fit_sound(pcm, src_hz, (TURBO_MAX - 3) // 9, float(np.median(all_rms)) * 0.8)
-    b_item = recs[ITEMUP_EFFECTS[0]][0][1]
-    b_ref = recs[0][0][1]                                   # noway's plain sample BSN as template
-    q, qr = sm.w16(ram, bsn_t + 2 * b_item), sm.w16(ram, bsn_t + 2 * b_ref)
-    ram[q:q + 6] = ram[qr:qr + 6]
-    ram[q + 2] = ITEMUP_WAVE
-    note = struct.unpack_from('<h', ram, recs[ITEMUP_EFFECTS[0]][0][0] + 4)[0]
-    tune = int(round(240 * math.log2(rate / BASE_HZ))) - note
-    item_blob = struct.pack('<hB', tune, 0x40) + brr
-    for e in ITEMUP_EFFECTS:
-        for s, _ in recs[e]:
-            ram[s + 1] = 0x7F                                 # full volume like the other samples
-    set_bfx(ITEMUP_EFFECTS, secs, note)
-    rep.append('| %d | itemup itemup2 itemup3 | ITEMUP | turbo (was a synth chime) | %.0f | %.2f | %d (%d) |' % (
-        ITEMUP_WAVE, rate, secs, len(item_blob), TURBO_MAX))
+    # itemup: chime -> sampled ITEMUP on wave 3, streamed like the other turbo effects (plus any STREAMED extras)
+    streamed = []                                           # (effects, wave, blob)
+    level = float(np.median(all_rms if all_rms else [wave_rms(b[3:]) for _, b in turbo_mod.values()])) * 0.8
+    for effs, wave, lump in STREAMED:
+        src_hz, pcm = dmx(wad[lump])
+        brr, rate, secs = fit_sound(pcm, src_hz, (TURBO_MAX - 3) // 9, level)
+        b_new = recs[effs[0]][0][1]
+        b_ref = recs[0][0][1]                               # noway's plain sample BSN as template
+        q, qr = sm.w16(ram, bsn_t + 2 * b_new), sm.w16(ram, bsn_t + 2 * b_ref)
+        ram[q:q + 6] = ram[qr:qr + 6]
+        ram[q + 2] = wave
+        note = struct.unpack_from('<h', ram, recs[effs[0]][0][0] + 4)[0]
+        tune = int(round(240 * math.log2(rate / BASE_HZ))) - note
+        blob = struct.pack('<hB', tune, 0x40) + brr
+        for e in effs:
+            for s, _ in recs[e]:
+                ram[s + 1] = 0x7F                             # full volume like the other samples
+        set_bfx(effs, secs, note)
+        streamed.append((effs, wave, blob))
+        rep.append('| %d | %s | %s | turbo (new streamed sample) | %.0f | %.2f | %d (%d) |' % (
+            wave, ' '.join(names.get(e, str(e)) for e in effs), lump, rate, secs, len(blob), TURBO_MAX))
 
     # module 0: same groups, patched bytes
     changed = [i for i in range(0x10000) if ram[i] != ram0[i]]
     assert all(mask[i] for i in changed), 'patched bytes outside module 0 uploads'
     mod0 = [(dest, [bytes(ram[dest:dest + len(data)])]) for dest, data in doom.module_blocks(0)]
 
-    item_chunk = {}
+    item_chunk = []
 
     def turbo_alias(m, blob):
         def make(pk):
             return [(BLAST, [pk.add(blob, compress=False)])]
         return make
 
-    aliases = {m: turbo_alias(m, blob) for w, (m, blob) in new_turbo.items()}
+    # every turbo module is rebuilt (new sample, or Doom's original: a wave replaced by an earlier
+    # install goes back to Doom's when it leaves WAVES)
+    aliases = {m: turbo_alias(m, blob) for m, blob in (new_turbo.get(w, turbo_mod[w]) for w in turbo_mod)}
     m_first = min(aliases)
     inner = aliases[m_first]
 
     def first_with_item(pk):
-        item_chunk['i'] = pk.add(item_blob, compress=False)    # orphan chunk: streamed, never uploaded
+        for _, _, blob in streamed:                             # orphan chunks: streamed, never uploaded
+            item_chunk.append(pk.add(blob, compress=False))
         return inner(pk)
     aliases[m_first] = first_with_item
 
@@ -289,14 +299,15 @@ def main():
     O = bytearray(doom_o)
     for e in range(len(O) // 6):
         bw = O[6 * e]
-        if bw in new_turbo:
-            m, blob = new_turbo[bw]
+        if bw in new_turbo or bw in turbo_mod:          # unreplaced turbo waves move with the repack too
+            m, blob = new_turbo[bw] if bw in new_turbo else turbo_mod[bw]
             ci = nb.groups(m)[0][1][0]
             addr = rom_of(ci, blob)
             struct.pack_into('<BBBBH', O, 6 * e, bw, addr & 255, (addr >> 8) & 255, addr >> 16, len(blob))
-    addr = rom_of(item_chunk['i'], item_blob)
-    for e in ITEMUP_EFFECTS:
-        struct.pack_into('<BBBBH', O, 6 * e, ITEMUP_WAVE, addr & 255, (addr >> 8) & 255, addr >> 16, len(item_blob))
+    for ci, (effs, wave, blob) in zip(item_chunk, streamed):
+        addr = rom_of(ci, blob)
+        for e in effs:
+            struct.pack_into('<BBBBH', O, 6 * e, wave, addr & 255, (addr >> 8) & 255, addr >> 16, len(blob))
     files['MUSIC_O'] = bytes(O)
 
     # verify: songs untouched, module 0 image as patched, effect blobs where MUSIC_O says
