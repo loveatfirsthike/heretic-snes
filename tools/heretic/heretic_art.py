@@ -339,6 +339,26 @@ def build_palette(hwad, doom_rl, hud, hud_blocks, world):
     return hpal, slot_h, remap, rl, err, block_cols, dropped
 
 
+# Floors whose average colour hides what they are: teleporter pads (average = the walls' brown) and lava
+# (average = dark grey). Colours from the palette, RGB.
+FLAT_COLOURS = {'FLTTELE': (80, 164, 252), 'FLTLAVA': (150, 40, 4)}
+
+
+def write_floorlist(bin_dir, hw, hpal, rl, remap):
+    """One solid colour (palette slot) per flat -> FLOORLIST, read by RIPDOOM."""
+    fl = []
+    for name, d in hw.between(('F_START', 'FF_START'), ('F_END', 'FF_END')).items():
+        if len(d) < 4096 or name == 'F_SKY1':         # flowing water and lava are 4160 bytes (they scroll)
+            continue
+        d = d[:4096]
+        c = FLAT_COLOURS.get(name[:7]) or tuple(sum(hpal[i][k] for i in d) / 4096 for k in range(3))
+        fl += [name, 'DOOMIFF:FLOORS/' + name, str(nearest_slot(c, rl)), '']
+    fl += ['F_SKY1', 'DOOMIFF:FLOORS/F_SKY1', str(remap[0]), '']
+    for fn in ('FLOORLIST', 'FLOORLIST2'):
+        open(os.path.join(bin_dir, fn), 'w', newline='\n').write('\n'.join(fl) + '\n')
+    return fl
+
+
 def finish_palette(hpal, slot_h, doom_rl):
     """slot -> Heretic index table  =>  Heretic index -> slot remap, slot colours, shift vs Doom."""
     seen = {}
@@ -554,18 +574,7 @@ def main():
         rep += ['Not power-of-2 width / too big (aliased): ' + ', '.join(bad), '']
 
     # ---- flats -----------------------------------------------------------
-    flats = hw.between(('F_START', 'FF_START'), ('F_END', 'FF_END'))
-    fl = []
-    for name, d in flats.items():
-        if len(d) != 4096 or name == 'F_SKY1':
-            continue
-        r = g = b = 0
-        for c in d:
-            r += hpal[c][0]; g += hpal[c][1]; b += hpal[c][2]
-        fl += [name, 'DOOMIFF:FLOORS/' + name, str(nearest_slot((r / 4096, g / 4096, b / 4096), rl)), '']
-    fl += ['F_SKY1', 'DOOMIFF:FLOORS/F_SKY1', str(remap[0]), '']
-    for fn in ('FLOORLIST', 'FLOORLIST2'):
-        open(os.path.join(BIN, fn), 'w', newline='\n').write('\n'.join(fl) + '\n')
+    fl = write_floorlist(BIN, hw, hpal, rl, remap)
     rep += ['## Flats', '', f'{len(fl) // 4} flats -> solid colours (FLOORLIST).', '']
 
     # ---- images ----------------------------------------------------------
