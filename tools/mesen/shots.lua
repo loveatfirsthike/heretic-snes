@@ -1,6 +1,6 @@
 -- Headless ROM check for Mesen 2 (--testRunner).
 -- Env: SHOT_DIR  output folder for PNGs (required)
---      SHOT_PLAN "frame:action,..."  actions: shot | start | a | b | up | down | left | right | fire | quit
+--      SHOT_PLAN "frame:action,..."  actions: shot | start | a | b | up | down | left | right | md | mu (6-frame menu taps) | fire | quit
 -- Default plan walks past logo/title/menus into E1M1 and screenshots along the way.
 local dir = os.getenv("SHOT_DIR") or "."
 local plan = os.getenv("SHOT_PLAN") or
@@ -16,7 +16,7 @@ end
 local frame = 0
 local hold = {}      -- action -> frames left to hold
 local buttons = { start = "start", a = "a", b = "b", up = "up", down = "down",
-                  left = "left", right = "right", fire = "y", select = "select", wpn = "x", l = "l", r = "r" }
+                  left = "left", right = "right", fwd = "up", md = "down", mu = "up", fire = "y", select = "select", wpn = "x", l = "l", r = "r" }
 -- inventory combos (Heretic): sl = Select+L (previous item), sr = Select+R (next), su = Select+A (use)
 local combos = { sl = { "select", "l" }, sr = { "select", "r" }, su = { "select", "a" } }
 local current = {}
@@ -88,6 +88,16 @@ emu.addEventCallback(function()
     for _, act in ipairs(evs) do
       if act == "shot" then saveShot("shot")
       elseif act == "spc" then saveSpc()
+      elseif act == "gsuram" then                -- whole Super FX RAM -> fNNNNN_gsuram.bin
+        dumpMem(emu.memType.gsuWorkRam and "gsuWorkRam" or "snesGsuWorkRam", 131072, "gsuram")
+      elseif act == "wram" then                  -- whole SNES work RAM -> fNNNNN_wram.bin
+        dumpMem("snesWorkRam", 131072, "wram")
+      elseif act == "wpoke" then                 -- env WPOKE = "addr=val,..." 16-bit writes to SNES work RAM
+        for a, v in string.gmatch(os.getenv("WPOKE") or "", "(%x+)=(-?%d+)") do
+          local n = tonumber(v) & 0xFFFF
+          emu.write(tonumber(a, 16), n & 0xFF, emu.memType.snesWorkRam)
+          emu.write(tonumber(a, 16) + 1, n >> 8, emu.memType.snesWorkRam)
+        end
       elseif act == "tp" then teleport()
       elseif act == "mons" then                  -- monsters: rloMData (+24) = player's MData + record offset
         local mt = emu.memType.gsuWorkRam or emu.memType.snesGsuWorkRam
@@ -101,6 +111,27 @@ emu.addEventCallback(function()
             (rd16(mt, p + 2) ~ 0x8000) - 0x8000, (rd16(mt, p + 6) ~ 0x8000) - 0x8000, rd16(mt, p + 26))) end
         end
         if fh then fh:close() end
+      elseif act == "monhp" and tpAddr then      -- env MONHP = "offset=health,...": set rloHealth of every
+        local mt = emu.memType.gsuWorkRam or emu.memType.snesGsuWorkRam   -- object whose MData = player's + offset
+        local base, n = rd16(mt, tpAddr + 24), 0
+        for o, h in string.gmatch(os.getenv("MONHP") or "", "(%d+)=(%d+)") do
+          for p = tpAddr + 38, tpAddr + 38 * 160, 38 do   -- movable objects: 38-byte records after the player
+            local hp = rd16(mt, p + 26)
+            if rd16(mt, p + 24) == base + tonumber(o) and hp > 0 and hp < 0x8000 then wr16(mt, p + 26, tonumber(h)); n = n + 1 end
+          end
+        end
+        emu.log("monhp: " .. n .. " objects at frame " .. frame)
+      elseif act == "tpmon" and tpAddr then      -- env TPMON = MData offset: stand 80 units east of the first
+        local mt = emu.memType.gsuWorkRam or emu.memType.snesGsuWorkRam   -- living such object, facing it (west)
+        local want = rd16(mt, tpAddr + 24) + tonumber(os.getenv("TPMON") or "0")
+        for p = tpAddr + 38, tpAddr + 38 * 160, 38 do
+          local hp = rd16(mt, p + 26)
+          if rd16(mt, p + 24) == want and hp > 0 and hp < 0x8000 then
+            wr16(mt, tpAddr + 2, (rd16(mt, p + 2) + 80) & 0xFFFF); wr16(mt, tpAddr + 6, rd16(mt, p + 6))
+            wr16(mt, tpAddr + 14, 0x8000)
+            break
+          end
+        end
       elseif act == "obj" and tpAddr then        -- player object words (X/Y/Z/angle...) -> obj.txt
         local mt = emu.memType.gsuWorkRam or emu.memType.snesGsuWorkRam
         local w = {}
@@ -111,6 +142,11 @@ emu.addEventCallback(function()
         local mt = emu.memType.gsuWorkRam or emu.memType.snesGsuWorkRam
         for a, v in string.gmatch(os.getenv("POKE") or "", "(%x+)=(-?%d+)") do wr16(mt, tonumber(a, 16), tonumber(v)) end
         emu.log("poke at frame " .. frame)
+      elseif act == "pz" and tpAddr then         -- env PZ = "z,floor,ceiling": player Z (+8) and the
+        local mt = emu.memType.gsuWorkRam or emu.memType.snesGsuWorkRam   -- floor/ceiling (+28/+30) after a tp
+        local z, fl, ce = string.match(os.getenv("PZ") or "", "(-?%d+),(-?%d+),(-?%d+)")
+        wr16(mt, tpAddr + 8, tonumber(z) & 0xFFFF); wr16(mt, tpAddr + 28, tonumber(fl) & 0xFFFF)
+        wr16(mt, tpAddr + 30, tonumber(ce) & 0xFFFF)
       elseif act == "hp" and tpAddr then         -- env HP: player health (rloHealth = +26)
         wr16(emu.memType.gsuWorkRam or emu.memType.snesGsuWorkRam, tpAddr + 26, tonumber(os.getenv("HP") or "40"))
       elseif act == "ram" then                   -- env RAM = "addr,..." (hex): 16-bit Super FX RAM words -> ram.txt
@@ -146,7 +182,7 @@ emu.addEventCallback(function()
         for _, b in ipairs(combos[act]) do hold[b] = tonumber(os.getenv("COMBOHOLD") or "8") end
       elseif act == "quit" then saveShot("final"); emu.stop(0)
       elseif buttons[act] then
-        hold[act] = ((act == "up" or act == "down") and 120) or ((act == "left" or act == "right") and 20) or 6
+        hold[act] = ((act == "up" or act == "down") and 120) or ((act == "left" or act == "right" or act == "fwd") and 20) or 6
       end
     end
   end
