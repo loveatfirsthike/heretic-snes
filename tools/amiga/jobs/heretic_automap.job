@@ -1,0 +1,9 @@
+; Automap font (rlfont, from heretic_art.py) -> xg, then ROM. Run heretic_automap.py first.
+CD HD:source
+Execute setuprl
+CD HD:source
+Execute RL:make/art/rlfont
+Echo "@@FONT-DONE"
+CD HD:source
+smake rl
+List HD:compbi

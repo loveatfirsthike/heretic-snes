@@ -145,11 +145,19 @@ _RLAF3200
 	bra	_RLAF5000
 	dec	rFloorCeilingPtr
 
+_RLAF3900					; Heretic: list full, no floor/ceiling here
+	ibt	rFloorCeilingPtr,#0
+	jmp	r11
+	nop
 ;
 ;	>>>   CREATE A NEW FLOOR/CEILING   <<<
 ;
 _RLAF4000
 	move	r0,(<TRFloorsEnd)		; Get Pointer to End of FloorsData
+	iwt	r1,#<_RLWalls			; Heretic: floors list full?
+	cmp	r1
+	bcs	_RLAF3900			; Yes
+	nop
 ;	from	r0				; Save Pointer in Previous Floor/Ceiling
 	to	r1
 	add	#rlfdMinX

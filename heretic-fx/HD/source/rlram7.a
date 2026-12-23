@@ -694,7 +694,7 @@ _RLClipRange							; X Clipping Range
 			endif
 _RLFloorStart		ds.b	(RLViewPixY+2)			; Y Drawing Starts
 
-_RLFloors		ds.b	(MaxRLVFloors*rlfdSize)		; Floors/Ceilings
+_RLFloors		ds.b	(56*rlfdSize)		; Floors/Ceilings (Heretic: was 40)
 _RLWalls							; Wall PlotData
 
 _RLVClipZone		equ	$710000				; VSeg ClipZone

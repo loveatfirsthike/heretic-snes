@@ -50,11 +50,11 @@ amObjectBase		equ	(amObjectHeight*3/4)	; Base of Triangle
 ;
 ;	>>>   COLOURS FOR AUTOMAP DISPLAY   <<<
 ;
-amColourRed		equ	$e1			; Solid Walls
-amColourBrown		equ	$86			; Floor Height Change
-amColourYellow		equ	$f2			; Ceiling Height Change
-amColourBlue		equ	$e6			; Secrets
-amColourGray		equ	$06			; ComputerMap
+amColourRed		equ	$a7			; Solid Walls
+amColourBrown		equ	$9b			; Floor Height Change
+amColourYellow		equ	$8f			; Ceiling Height Change
+amColourBlue		equ	$e7			; Secrets
+amColourGray		equ	$15			; ComputerMap
 amColourGreen		equ	$73			; Objects
 
 

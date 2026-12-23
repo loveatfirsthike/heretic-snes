@@ -65,8 +65,10 @@ Every script prints its options with `-h`. Amiga jobs run with
    The palette layout is fixed by `tools/heretic/palette_lock.json`. The jobs `heretic_art.job` and
    `heretic_art_images.job` do the same packing with the original Amiga MKWALL (about 2 h).
 2. **Engine code**: `heretic_hudcode.py` and `heretic_gameplay.py` (`--fx heretic-fx --fork …`), then
-   `heretic_tome.py --fx heretic-fx` (Tome of Power) and `heretic_gauntlets.py --fx heretic-fx` (no
-   Gauntlets idle sound). Rerun both whenever those two are rerun.
+   `heretic_tome.py --fx heretic-fx` (Tome of Power), `heretic_gauntlets.py --fx heretic-fx` (no
+   Gauntlets idle sound) and `heretic_automap.py --fx heretic-fx` (automap colours, and room for more
+   visible floors, which fixes a freeze in E1M6 part 2). Rerun these three whenever the first two are
+   rerun. The job `heretic_automap.job` also converts the font of the automap and pickup messages.
 3. **Music and sound**: `heretic_mus_to_snes.py HERETIC/HERETIC1.WAD --install heretic-fx`, then
    `heretic_sfx.py HERETIC/HERETIC1.WAD --install heretic-fx` (music first), then the job `heretic_sfx.job`.
 4. **Levels**: `heretic_levels.py --wad HERETIC/HERETIC1.WAD --fx heretic-fx`, then `--patch-asm`,

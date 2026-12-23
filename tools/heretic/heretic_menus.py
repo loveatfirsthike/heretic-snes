@@ -152,7 +152,7 @@ def menus(hw, hpal, fart, art, block2):
     return patch
 
 
-def text_fonts(hw, hpal, fart, art, rl):
+def text_fonts(hw, hpal, fart, art, rl, names=('TextFont', 'rlfont')):
     """TextFont (pixels 59 face / 55 shadow) and rlfont (direct slots) from FONTA."""
     fa = Font(hw, hpal, 'FONTA', 5)
 
@@ -189,6 +189,20 @@ def text_fonts(hw, hpal, fart, art, rl):
             cell[y, ox + (x - x0)] = list(a[y, x, :3]) + [255]
         return cell
 
+    def line_glyph(ch):
+        """rlfont (automap name, pickup messages): FONTA glyph with its outline, unscaled, at its patch
+        offset in the font's 10-row line box; rows 1-8 kept (as in heretic_credits.py), so tall letters
+        keep their foot and all letters share a baseline."""
+        n = f'FONTA{ord(ch) - 32:02d}'
+        if ch.islower() or n not in hw.by:
+            return None
+        a, _, top = lump_rgba(hw, n, hpal)
+        box = np.zeros((10, 9, 4), float)
+        h, w = min(a.shape[0], 10 + top), min(a.shape[1], 9)
+        box[-top:-top + h, :w] = a[:h, :w]
+        box[..., 3] = np.where(box[..., 3] > 0, 255, 0)
+        return box[1:9, :8]
+
     def mask_glyph(mask):
         """Engine (Doom) glyph shape drawn in FONTA silver with the same drop shadow."""
         cell = np.zeros((8, 8, 4), float)
@@ -202,7 +216,7 @@ def text_fonts(hw, hpal, fart, art, rl):
     # xg (-ms) stores each distinct 8x8 tile once, but rltext.a / TextFont index the font by character
     # code. Two identical cells would collapse into one and shift every later character (a duplicate
     # ',' '<' '>' printed 'WAND' as 'ZDQG'), so every character cell must be unique.
-    for name in ('TextFont', 'rlfont'):
+    for name in names:
         im, idx, _ = read_iff_rgb(os.path.join(fart, name))
         out = idx.copy()
         seen = set()
@@ -225,7 +239,7 @@ def text_fonts(hw, hpal, fart, art, rl):
             orig = idx[cy:cy + 8, cx:cx + 8]
             if not (orig > 0).any():
                 continue                                    # keep the engine's charset coverage
-            g = cell_glyph(chr(code))
+            g = line_glyph(chr(code)) if name == 'rlfont' else cell_glyph(chr(code))
             cands = []
             if g is not None:
                 cands.append(paint(g))
